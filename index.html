@@ -159,6 +159,57 @@ nav a {
 </div>
 
 </main>
+  
+<section style="padding:15px">
+  <h3>👤 Welcome to EARNX99 CLUB</h3>
+
+  <input id="email" type="email"
+    placeholder="Enter Email"
+    style="width:100%;padding:14px;margin:8px 0">
+
+  <input id="password" type="password"
+    placeholder="Create Password"
+    style="width:100%;padding:14px;margin:8px 0">
+
+  <button onclick="registerUser()"
+    style="width:100%;padding:14px;background:#8c48dc;color:white;border:0;border-radius:8px">
+    Register
+  </button>
+
+  <button onclick="loginUser()"
+    style="width:100%;padding:14px;margin-top:10px;background:#39245f;color:white;border:0;border-radius:8px">
+    Login
+  </button>
+
+  <p id="authMessage"></p>
+</section>
+
+<script>
+async function registerUser() {
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+
+  const {data, error} = await supabaseClient.auth.signUp({
+    email, password
+  });
+
+  document.getElementById('authMessage').textContent =
+    error ? error.message : 'Registration successful! Check your email.';
+}
+
+async function loginUser() {
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+
+  const {data, error} = await supabaseClient.auth.signInWithPassword({
+    email, password
+  });
+
+  document.getElementById('authMessage').textContent =
+    error ? error.message : 'Login successful!';
+}
+</script>
+  
 
 <nav>
 <a href="#">🏠<br>Home</a>
